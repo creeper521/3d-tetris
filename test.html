@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui">
+            <div id="score">得分: 0</div>
+            <div id="level">等级: 1</div>
+            <div id="lines">消除行数: 0</div>
+        </div>
+
+        <div id="startScreen">
+            <h1>3D 俄罗斯方块</h1>
+            <button class="btn" onclick="testStartGame()">测试开始游戏</button>
+            <button class="btn" onclick="checkClasses()">检查类定义</button>
+            <div id="debugOutput" style="background: black; color: white; padding: 10px; margin-top: 20px; font-family: monospace; white-space: pre-wrap;"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/tetromino.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/effects/audio.js"></script>
+    <script src="js/effects/particles.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        function checkClasses() {
+            const output = document.getElementById('debugOutput');
+            let text = '';
+
+            text += `THREE.js: ${typeof THREE !== 'undefined' ? '✓' : '✗'}\n`;
+            text += `Tetromino: ${typeof Tetromino !== 'undefined' ? '✓' : '✗'}\n`;
+            text += `TetrisGame: ${typeof TetrisGame !== 'undefined' ? '✓' : '✗'}\n`;
+            text += `GameController: ${typeof GameController !== 'undefined' ? '✓' : '✗'}\n`;
+            text += `ParticleSystem: ${typeof ParticleSystem !== 'undefined' ? '✓' : '✗'}\n`;
+            text += `AudioManager: ${typeof AudioManager !== 'undefined' ? '✓' : '✗'}\n`;
+            text += `TetrisApp: ${typeof TetrisApp !== 'undefined' ? '✓' : '✗'}\n`;
+            text += `tetrisApp: ${typeof tetrisApp !== 'undefined' ? (tetrisApp ? '✓' : '✗ null') : '✗ undefined'}\n`;
+            text += `startGame: ${typeof startGame !== 'undefined' ? '✓' : '✗'}\n\n`;
+
+            if (typeof tetrisApp !== 'undefined' && tetrisApp) {
+                text += `tetrisApp.game: ${tetrisApp.game ? '✓' : '✗'}\n`;
+                text += `tetrisApp.controller: ${tetrisApp.controller ? '✓' : '✗'}\n`;
+                text += `tetrisApp.mobileControls: ${tetrisApp.mobileControls ? '✓' : '✗'}\n`;
+            }
+
+            output.textContent = text;
+        }
+
+        function testStartGame() {
+            const output = document.getElementById('debugOutput');
+
+            try {
+                output.textContent += '开始测试...\n';
+
+                // 检查tetrisApp是否存在
+                if (typeof tetrisApp === 'undefined') {
+                    throw new Error('tetrisApp未定义');
+                }
+
+                if (!tetrisApp) {
+                    throw new Error('tetrisApp为null');
+                }
+
+                output.textContent += 'tetrisApp检查通过\n';
+
+                // 检查tetrisApp.game
+                if (!tetrisApp.game) {
+                    throw new Error('tetrisApp.game为null');
+                }
+
+                output.textContent += 'tetrisApp.game检查通过\n';
+
+                // 调用原始的startGame函数
+                if (typeof startGame === 'function') {
+                    output.textContent += '调用startGame函数...\n';
+                    startGame();
+                    output.textContent += 'startGame调用成功\n';
+                } else {
+                    throw new Error('startGame函数未定义');
+                }
+
+            } catch (error) {
+                output.textContent += `错误: ${error.message}\n`;
+                output.textContent += `堆栈: ${error.stack}\n`;
+            }
+        }
+
+        // 页面加载完成后自动检查
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                checkClasses();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

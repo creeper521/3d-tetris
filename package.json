@@ -1,0 +1,20 @@
+{
+  "name": "3d-tetris",
+  "version": "1.0.0",
+  "description": "A 3D Tetris game built with Three.js",
+  "main": "index.html",
+  "scripts": {
+    "dev": "http-server -p 3000 -c-1",
+    "build": "echo 'Build completed'",
+    "start": "http-server -p 3000 -c-1"
+  },
+  "keywords": ["tetris", "3d", "game", "three.js", "javascript"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.158.0"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>调试页面</title>
+</head>
+<body>
+    <h1>JavaScript调试页面</h1>
+    <div id="results"></div>
+
+    <!-- 测试Three.js加载 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        const results = document.getElementById('results');
+
+        // 检查Three.js是否加载
+        if (typeof THREE !== 'undefined') {
+            results.innerHTML += '<p style="color: green;">✓ Three.js 已加载</p>';
+
+            // 测试Three.js基本功能
+            try {
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+                const renderer = new THREE.WebGLRenderer();
+                results.innerHTML += '<p style="color: green;">✓ Three.js 基本功能正常</p>';
+            } catch (e) {
+                results.innerHTML += '<p style="color: red;">✗ Three.js 基本功能错误: ' + e.message + '</p>';
+            }
+        } else {
+            results.innerHTML += '<p style="color: red;">✗ Three.js 未加载</p>';
+        }
+
+        // 检查其他JavaScript文件
+        const jsFiles = [
+            'js/tetromino.js',
+            'js/game.js',
+            'js/controls.js',
+            'js/effects/audio.js',
+            'js/effects/particles.js',
+            'js/main.js'
+        ];
+
+        jsFiles.forEach(file => {
+            const script = document.createElement('script');
+            script.src = file;
+            script.onload = () => {
+                results.innerHTML += `<p style="color: green;">✓ ${file} 已加载</p>`;
+
+                // 检查关键类是否定义
+                if (file === 'js/main.js') {
+                    setTimeout(() => {
+                        if (typeof TetrisApp !== 'undefined') {
+                            results.innerHTML += '<p style="color: green;">✓ TetrisApp 类已定义</p>';
+                        } else {
+                            results.innerHTML += '<p style="color: red;">✗ TetrisApp 类未定义</p>';
+                        }
+
+                        if (typeof startGame !== 'undefined') {
+                            results.innerHTML += '<p style="color: green;">✓ startGame 函数已定义</p>';
+                        } else {
+                            results.innerHTML += '<p style="color: red;">✗ startGame 函数未定义</p>';
+                        }
+                    }, 100);
+                }
+
+                if (file === 'js/game.js') {
+                    setTimeout(() => {
+                        if (typeof TetrisGame !== 'undefined') {
+                            results.innerHTML += '<p style="color: green;">✓ TetrisGame 类已定义</p>';
+                        } else {
+                            results.innerHTML += '<p style="color: red;">✗ TetrisGame 类未定义</p>';
+                        }
+                    }, 100);
+                }
+
+                if (file === 'js/controls.js') {
+                    setTimeout(() => {
+                        if (typeof GameController !== 'undefined') {
+                            results.innerHTML += '<p style="color: green;">✓ GameController 类已定义</p>';
+                        } else {
+                            results.innerHTML += '<p style="color: red;">✗ GameController 类未定义</p>';
+                        }
+                    }, 100);
+                }
+
+                if (file === 'js/tetromino.js') {
+                    setTimeout(() => {
+                        if (typeof Tetromino !== 'undefined') {
+                            results.innerHTML += '<p style="color: green;">✓ Tetromino 类已定义</p>';
+                        } else {
+                            results.innerHTML += '<p style="color: red;">✗ Tetromino 类未定义</p>';
+                        }
+                    }, 100);
+                }
+            };
+            script.onerror = () => {
+                results.innerHTML += `<p style="color: red;">✗ ${file} 加载失败</p>`;
+            };
+            document.body.appendChild(script);
+        });
+    </script>
+</body>
+</html>

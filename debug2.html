@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>详细调试页面</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui">
+            <div id="score">得分: 0</div>
+            <div id="level">等级: 1</div>
+            <div id="lines">消除行数: 0</div>
+        </div>
+
+        <div id="startScreen">
+            <h1>3D 俄罗斯方块</h1>
+            <button class="btn" onclick="testStartGame()">测试开始游戏</button>
+            <button class="btn" onclick="manualInit()">手动初始化</button>
+            <div id="debugOutput" style="background: black; color: white; padding: 10px; margin-top: 20px; font-family: monospace; white-space: pre-wrap; max-height: 400px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/tetromino.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/effects/audio.js"></script>
+    <script src="js/effects/particles.js"></script>
+
+    <script>
+        const output = document.getElementById('debugOutput');
+
+        function log(message) {
+            output.textContent += new Date().toLocaleTimeString() + ': ' + message + '\n';
+            console.log(message);
+        }
+
+        // 重新定义TetrisApp构造函数，添加详细日志
+        class DebugTetrisApp {
+            constructor() {
+                log('开始创建TetrisApp实例...');
+                try {
+                    this.game = null;
+                    this.controller = null;
+                    this.mobileControls = null;
+                    this.animationId = null;
+                    this.lastTime = 0;
+
+                    log('属性初始化完成');
+
+                    this.init();
+                    log('TetrisApp构造函数完成！');
+                } catch (error) {
+                    log('TetrisApp构造函数错误: ' + error.message);
+                    log('错误堆栈: ' + error.stack);
+                    throw error;
+                }
+            }
+
+            init() {
+                try {
+                    log('步骤1: 检查WebGL支持...');
+                    this.setupThreeJS();
+                    log('WebGL检查完成');
+
+                    log('步骤2: 创建游戏实例...');
+                    this.createGame();
+                    log('游戏实例创建完成');
+
+                    log('步骤3: 设置UI...');
+                    this.setupUI();
+                    log('UI设置完成');
+
+                    log('步骤4: 添加移动端控制...');
+                    this.addMobileControls();
+                    log('移动端控制添加完成');
+
+                    log('步骤5: 显示开始界面...');
+                    this.showStartScreen();
+                    log('开始界面显示完成');
+                } catch (error) {
+                    log('init方法错误: ' + error.message);
+                    log('错误堆栈: ' + error.stack);
+                    throw error;
+                }
+            }
+
+            setupThreeJS() {
+                try {
+                    log('检查WebGL支持...');
+                    if (!this.checkWebGLSupport()) {
+                        throw new Error('WebGL不支持');
+                    }
+                    log('WebGL支持正常');
+                } catch (error) {
+                    log('WebGL检查失败: ' + error.message);
+                    throw error;
+                }
+            }
+
+            checkWebGLSupport() {
+                try {
+                    const canvas = document.createElement('canvas');
+                    return !!(window.WebGLRenderingContext &&
+                             (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+                } catch(e) {
+                    return false;
+                }
+            }
+
+            createGame() {
+                try {
+                    log('创建TetrisGame实例...');
+                    this.game = new TetrisGame();
+                    log('TetrisGame创建成功');
+
+                    log('创建GameController实例...');
+                    this.controller = new GameController(this.game);
+                    log('GameController创建成功');
+
+                    log('创建MobileControls实例...');
+                    this.mobileControls = new MobileControls(this.game);
+                    log('MobileControls创建成功');
+                } catch (error) {
+                    log('createGame错误: ' + error.message);
+                    log('错误堆栈: ' + error.stack);
+                    throw error;
+                }
+            }
+
+            setupUI() {
+                try {
+                    log('设置UI界面...');
+                    // 简化版本，跳过复杂的UI设置
+                    log('UI设置完成');
+                } catch (error) {
+                    log('setupUI错误: ' + error.message);
+                    throw error;
+                }
+            }
+
+            addMobileControls() {
+                try {
+                    log('添加移动端控制...');
+                    // 简化版本，跳过复杂的移动端控制
+                    log('移动端控制添加完成');
+                } catch (error) {
+                    log('addMobileControls错误: ' + error.message);
+                    throw error;
+                }
+            }
+
+            showStartScreen() {
+                try {
+                    log('显示开始界面...');
+                    const startScreen = document.getElementById('startScreen');
+                    if (startScreen) {
+                        startScreen.style.display = 'block';
+                        log('开始界面显示成功');
+                    } else {
+                        log('警告: 未找到开始界面元素');
+                    }
+                } catch (error) {
+                    log('showStartScreen错误: ' + error.message);
+                    throw error;
+                }
+            }
+
+            start() {
+                try {
+                    log('开始游戏...');
+                    document.getElementById('startScreen').style.display = 'none';
+                    log('游戏开始成功！');
+                } catch (error) {
+                    log('start错误: ' + error.message);
+                    throw error;
+                }
+            }
+        }
+
+        // 手动初始化函数
+        function manualInit() {
+            log('开始手动初始化...');
+            try {
+                if (typeof tetrisApp !== 'undefined' && tetrisApp) {
+                    log('清理旧的tetrisApp...');
+                    if (tetrisApp.dispose) {
+                        tetrisApp.dispose();
+                    }
+                }
+
+                log('创建新的DebugTetrisApp...');
+                window.tetrisApp = new DebugTetrisApp();
+                log('tetrisApp创建成功！');
+            } catch (error) {
+                log('手动初始化失败: ' + error.message);
+                log('错误堆栈: ' + error.stack);
+            }
+        }
+
+        function testStartGame() {
+            log('测试开始游戏...');
+            try {
+                if (typeof tetrisApp === 'undefined' || !tetrisApp) {
+                    log('tetrisApp不存在，先初始化...');
+                    manualInit();
+                }
+
+                if (tetrisApp && tetrisApp.start) {
+                    tetrisApp.start();
+                    log('游戏开始成功！');
+                } else {
+                    log('tetrisApp或start方法不存在');
+                }
+            } catch (error) {
+                log('开始游戏失败: ' + error.message);
+                log('错误堆栈: ' + error.stack);
+            }
+        }
+
+        // 页面加载完成后自动检查和初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            log('页面加载完成，开始自动检查...');
+            setTimeout(() => {
+                manualInit();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

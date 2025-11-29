@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D 俄罗斯方块</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="ui">
+            <div id="score">得分: 0</div>
+            <div id="level">等级: 1</div>
+            <div id="lines">消除行数: 0</div>
+        </div>
+
+        <div id="controls">
+            <h3>操作说明:</h3>
+            <div class="control-group">
+                <h4>移动控制</h4>
+                <p class="control-item">← → 左右移动</p>
+                <p class="control-item">↓ 快速下落</p>
+                <p class="control-item">W/S 深度移动</p>
+            </div>
+            <div class="control-group">
+                <h4>旋转控制</h4>
+                <p class="control-item">↑ 绕Y轴旋转</p>
+                <p class="control-item">Q/E 绕Z轴旋转</p>
+            </div>
+            <div class="control-group">
+                <h4>游戏操作</h4>
+                <p class="control-item">空格 直接落下</p>
+                <p class="control-item">P 暂停游戏</p>
+                <p class="control-item">R 重新开始</p>
+            </div>
+            <div class="control-group">
+                <h4>相机控制</h4>
+                <p class="control-item">鼠标拖拽 旋转视角</p>
+                <p class="control-item">滚轮 缩放</p>
+                <p class="control-item">1/2/3/4 切换视角</p>
+            </div>
+            <div class="control-group">
+                <h4>音频控制</h4>
+                <p class="control-item">M 静音/取消静音</p>
+            </div>
+        </div>
+
+        <div id="fpsDisplay">FPS: --</div>
+
+        <div id="startScreen">
+            <h1>3D 俄罗斯方块</h1>
+            <button class="btn" onclick="startGame()">开始游戏</button>
+            <p style="margin-top: 20px; font-size: 16px;">
+                使用方向键控制方块，享受3D游戏体验！
+            </p>
+        </div>
+
+        <div id="gameOver">
+            <h2>游戏结束！</h2>
+            <p>最终得分: <span id="finalScore">0</span></p>
+            <button class="btn" onclick="restartGame()">重新开始</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/tetromino.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/effects/audio.js"></script>
+    <script src="js/effects/particles.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
